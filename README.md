@@ -23,7 +23,7 @@ App para Windows que:
 ### Opção 1: usar o app (Windows, sem instalar nada)
 
 1. Abra a página de [releases](https://github.com/RafaCCruz/VagaTI/releases).
-2. Baixe o arquivo `VagaTI 1.0.0.exe` da versão mais recente.
+2. Baixe o arquivo `VagaTI-1.0.0.exe` da versão mais recente.
 3. Dê dois cliques no arquivo. Ele é portátil: não precisa instalar.
 4. Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**. Esse aviso aparece porque o app não tem assinatura digital paga.
 
