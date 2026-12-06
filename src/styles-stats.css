@@ -1,0 +1,82 @@
+/* ===== Resumo da lista de vagas: cartões de estatística ===== */
+.stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+}
+.stat {
+  --ac: #c5f15c;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 14px;
+  text-align: left; cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  color: var(--txt); transition: transform .18s ease, border-color .2s, box-shadow .2s, background .2s;
+}
+.stat::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--ac); opacity: .25; transition: opacity .2s;
+}
+.stat:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--ac) 50%, transparent); }
+.stat.on {
+  border-color: var(--ac);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ac) 22%, transparent), rgba(255, 255, 255, 0.02));
+  box-shadow: var(--elev);
+}
+.stat.on::after { opacity: 1; }
+.stat-ico {
+  width: 44px; height: 44px; border-radius: 14px; flex: none;
+  display: grid; place-items: center; font-size: 20px;
+  background: color-mix(in srgb, var(--ac) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ac) 40%, transparent);
+}
+.stat b { display: block; font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+/* contador dentro dos botões de nível */
+.seg-btn .cnt {
+  display: inline-block; margin-left: 6px; min-width: 22px; padding: 1px 7px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12); font-size: 11px; font-variant-numeric: tabular-nums;
+}
+.seg-btn:not(.on) .cnt { background: rgba(197, 241, 92, 0.18); color: #e4f7b8; }
+.seg-btn.on .cnt { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+.filtros { justify-content: space-between; }
+#legenda-ordem { font-size: 12px; }
+
+/* detalhe da vaga: área rolável + barra de ações fixa fora da rolagem */
+.detalhe { overflow: hidden; }
+.d-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.acoes {
+  position: static; margin-top: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 18px;
+  flex-wrap: unset;
+}
+.acoes .esq { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; margin-right: 0; }
+.acoes .btn {
+  width: 100%; justify-content: center; white-space: normal; text-align: center;
+  padding: 10px 10px; font-size: 12.5px; line-height: 1.25;
+}
+.acoes .btn.primary { grid-column: 1 / -1; padding: 12px 10px; font-size: 13.5px; }
+
+/* painel de detalhe: layout que cabe em telas menores */
+.d-meta { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.meta strong { overflow-wrap: anywhere; }
+.compat { grid-template-columns: auto minmax(0, 1fr); gap: 16px; }
+.compat .ring.lg { width: 84px; height: 84px; }
+.compat .ring.lg::before { inset: 8px; }
+.compat .ring.lg span { font-size: 20px; }
+
+@media (max-width: 1280px) {
+  .split { grid-template-columns: minmax(300px, 0.85fr) 1.15fr; }
+  .d-hero { padding: 18px 20px; }
+  .d-body { padding: 16px 18px 8px; }
+  .d-top h2 { font-size: 19px; }
+  /* cartões de estatística compactos, mantendo uma linha */
+  .stats { gap: 8px; }
+  .stat { padding: 10px 12px; gap: 10px; border-radius: 14px; }
+  .stat-ico { width: 34px; height: 34px; font-size: 16px; border-radius: 11px; }
+  .stat b { font-size: 20px; }
+  .stat small { font-size: 11px; margin-top: 3px; }
+}
+@media (max-width: 1000px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

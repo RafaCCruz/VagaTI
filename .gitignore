@@ -1,0 +1,16 @@
+# dependências e saídas de build
+node_modules/
+dist/
+
+# dados e segredos locais (o app guarda tudo em %APPDATA%, mas por segurança)
+.env
+*.local.json
+vagati-dados*.json
+
+# arquivos temporários e do sistema
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

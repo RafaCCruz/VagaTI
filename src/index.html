@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VagaTI · Vagas de TI</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-extra.css">
+  <link rel="stylesheet" href="styles-stats.css">
+  <link rel="stylesheet" href="styles-adaptar.css">
+  <link rel="stylesheet" href="styles-falta.css">
+  <link rel="stylesheet" href="styles-email.css">
+  <link rel="stylesheet" href="styles-cfg.css">
+  <link rel="stylesheet" href="styles-cv.css">
+  <link rel="stylesheet" href="styles-welcome.css">
+  <link rel="stylesheet" href="styles-cinco.css">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- MENU LATERAL -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><img src="logo.png" alt="VagaTI"></div>
+      <div>
+        <h1>VagaTI</h1>
+        <span>Vagas de TI · Estágio & Júnior</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="inicio"><span class="ico" data-icon="inicio"></span>Início</button>
+      <button class="nav-item" data-view="vagas"><span class="ico" data-icon="vagas"></span>Vagas</button>
+      <button class="nav-item" data-view="mercado"><span class="ico" data-icon="mercado"></span>Mercado e lacunas</button>
+      <button class="nav-item" data-view="estudos"><span class="ico" data-icon="estudos"></span>Plano de estudos</button>
+      <button class="nav-item" data-view="candidaturas"><span class="ico" data-icon="candidaturas"></span>Candidaturas <em class="count" id="count-cand">0</em></button>
+      <button class="nav-item" data-view="emails"><span class="ico" data-icon="emails"></span>Respostas por email</button>
+      <button class="nav-item" data-view="perfil"><span class="ico" data-icon="perfil"></span>Currículo & dados</button>
+      <button class="nav-item nav-acao" id="nav-apresentacao"><span class="ico" data-icon="apresentacao"></span>Apresentação</button>
+      <button class="nav-item" data-view="config"><span class="ico" data-icon="config"></span>Configurações</button>
+    </nav>
+
+    <div class="side-card" id="side-card"></div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ===== VAGAS ===== -->
+    <!-- ===== INÍCIO: resumo do seu momento ===== -->
+    <section class="view active" id="view-inicio">
+      <header class="topbar">
+        <div>
+          <h2 id="inicio-titulo">Seu painel</h2>
+          <p class="sub" id="inicio-sub">Carregando…</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn primary" id="inicio-ver-vagas">Ver vagas</button>
+        </div>
+      </header>
+      <div class="inicio-kpis" id="inicio-kpis"></div>
+      <div class="inicio-grade">
+        <div class="inicio-bloco" id="inicio-proximos"></div>
+        <div class="inicio-bloco" id="inicio-melhores"></div>
+        <div class="inicio-bloco" id="inicio-funil"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-vagas">
+      <header class="topbar">
+        <div>
+          <h2>Vagas para você</h2>
+          <p class="sub" id="resumo">Carregando…</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn outline" id="btn-colar-vaga" title="Achou uma vaga no Google ou no LinkedIn? Cole o texto dela aqui">＋ Colar vaga</button>
+          <button class="btn ghost" id="btn-atualizar" title="Ignora o cache e busca de novo">↻</button>
+          <button class="btn primary" id="btn-buscar">Buscar vagas</button>
+        </div>
+      </header>
+
+      <div class="vagas-barra">
+      <div class="stats" id="filtro-faixa">
+        <button class="stat on" data-faixa="todas" style="--ac:#c5f15c">
+          <span class="stat-ico" data-icon="lista"></span>
+          <div><b>0</b><small>Todas as vagas</small></div>
+        </button>
+        <button class="stat" data-faixa="home" style="--ac:#5fd39a">
+          <span class="stat-ico" data-icon="inicio"></span>
+          <div><b>0</b><small>Home office</small></div>
+        </button>
+        <button class="stat" data-faixa="perto" style="--ac:#7fb8e0">
+          <span class="stat-ico" data-icon="pin"></span>
+          <div><b>0</b><small>Perto e na sua região</small></div>
+        </button>
+        <button class="stat" data-faixa="longe" style="--ac:#f0786c">
+          <span class="stat-ico" data-icon="globo"></span>
+          <div><b>0</b><small>Longe</small></div>
+        </button>
+      </div>
+
+        <div class="seg" id="filtro-nivel">
+          <button class="seg-btn on" data-nivel="estagio">Estágio <span class="cnt" id="n-estagio">0</span></button>
+          <button class="seg-btn on" data-nivel="junior">Júnior <span class="cnt" id="n-junior">0</span></button>
+        </div>
+        <div class="procurar-fora">
+          <span>Procurar em</span>
+          <button class="btn ghost small" id="btn-busca-google" title="Abre a busca de vagas no Google no seu navegador">Google</button>
+          <button class="btn ghost small" id="btn-busca-linkedin" title="Abre a busca de vagas no LinkedIn no seu navegador">LinkedIn</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="lista" id="lista"></div>
+        <div class="detalhe" id="detalhe"></div>
+      </div>
+    </section>
+
+    <!-- ===== MERCADO E LACUNAS ===== -->
+    <section class="view" id="view-mercado">
+      <header class="topbar">
+        <div>
+          <h2>Mercado e lacunas</h2>
+          <p class="sub" id="mercado-sub">Carregando…</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn primary" id="mercado-ir-estudos">Ver plano de estudos</button>
+        </div>
+      </header>
+      <div class="mercado-grade">
+        <div class="inicio-bloco">
+          <h3>O que as vagas mais pedem</h3>
+          <p class="muted small-txt">Quantas das vagas que você vê mencionam cada competência. Verde: você já tem.</p>
+          <div id="mercado-ranking" class="ranking"></div>
+        </div>
+        <div class="inicio-bloco">
+          <h3>Você já tem</h3>
+          <div id="mercado-forcas" class="chips"></div>
+          <h3>Faltam</h3>
+          <div id="mercado-lacunas" class="chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLANO DE ESTUDOS ===== -->
+    <section class="view" id="view-estudos">
+      <header class="topbar">
+        <div>
+          <h2>Plano de estudos</h2>
+          <p class="sub">As competências técnicas que mais faltam nas vagas que você vê, com projeto e cursos gratuitos. Marque o que concluir.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost" id="estudos-atualizar">↻ Atualizar</button>
+        </div>
+      </header>
+      <div class="estudos-topo">
+        <div class="progresso-geral">
+          <div class="pg-texto">
+            <b id="est-progresso-txt">Seu progresso</b>
+            <small class="muted" id="est-progresso-sub">Carregando…</small>
+          </div>
+          <div class="barra-grande"><i id="est-progresso-barra"></i></div>
+        </div>
+        <form class="meta-form" id="meta-form" autocomplete="off">
+          <input id="meta-nome" maxlength="60" placeholder="Quero estudar… (ex.: Terraform, Excel avançado)">
+          <button class="btn primary small" type="submit">Adicionar meta</button>
+        </form>
+      </div>
+
+      <div class="estudos-scroll">
+        <div id="estudos-lista" class="estudos-lista"></div>
+
+        <h3 class="sec-titulo">Desenvolva também</h3>
+        <p class="muted small-txt">Habilidades que as vagas pedem, mas que não se aprendem num curso. Pratique e registre exemplos para a entrevista.</p>
+        <div id="estudos-dicas" class="dicas-grade"></div>
+
+        <h3 class="sec-titulo">Suas metas</h3>
+        <div id="estudos-metas" class="metas-lista"></div>
+      </div>
+    </section>
+
+    <!-- ===== PERFIL ===== -->
+    <section class="view" id="view-perfil">
+      <header class="topbar">
+        <div>
+          <h2>Currículo & dados</h2>
+          <p class="sub">Tudo fica salvo no seu computador, mesmo se você fechar o app.</p>
+        </div>
+      </header>
+
+      <div class="cv-topo">
+        <div class="cv-arquivo">
+          <span class="cv-arq-ico" data-icon="perfil"></span>
+          <div>
+            <small>Currículo atual</small>
+            <strong id="cv-nome">Nenhum currículo anexado</strong>
+          </div>
+        </div>
+        <div class="cv-mini-nota" id="nota-mini">Sem nota</div>
+        <div class="top-actions">
+          <button class="btn ghost small" id="btn-cv"> Trocar currículo</button>
+          <button class="btn outline small" id="btn-pdf-geral"> Gerar PDF</button>
+        </div>
+      </div>
+
+      <div class="cfg-layout cv-layout">
+        <nav class="cfg-nav">
+          <button class="cfg-tab on" data-sec="previa"><span class="cfg-ico" data-icon="olho"></span><div><b>Prévia</b><small>como fica o currículo</small></div></button>
+          <button class="cfg-tab" data-sec="nota"><span class="cfg-ico" data-icon="estrela"></span><div><b>Nota e melhorias</b><small id="cv-sub-nota">—</small></div></button>
+          <button class="cfg-tab" data-sec="dados"><span class="cfg-ico" data-icon="lapis"></span><div><b>Meus dados</b><small>contatos e preferências</small></div></button>
+          <button class="cfg-tab" data-sec="skills"><span class="cfg-ico" data-icon="camadas"></span><div><b>Competências</b><small id="cv-sub-skills">—</small></div></button>
+          <button class="cfg-tab" data-sec="respostas"><span class="cfg-ico" data-icon="mensagem"></span><div><b>Respostas salvas</b><small>para formulários</small></div></button>
+        </nav>
+
+        <div class="cfg-main">
+          <section class="cfg-sec on" data-sec="previa">
+            <div class="cfg-cabeca">
+              <h3>Prévia do currículo</h3>
+              <p class="muted small-txt">Como o currículo fica no formato padrão, sem adaptar a nenhuma vaga. A nota e as melhorias estão na aba ao lado.</p>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <div class="dz-ico"></div>
+              <strong>Anexe seu currículo</strong>
+              <span class="muted">PDF, DOCX ou TXT. Clique aqui ou use o botão no topo.</span>
+              <button class="btn primary small" id="btn-cv-dz">Escolher arquivo</button>
+            </div>
+            <div class="previa-moldura">
+              <iframe id="previa-frame" class="previa-frame" sandbox="" title="Prévia do currículo"></iframe>
+            </div>
+          </section>
+
+          <section class="cfg-sec" data-sec="nota">
+            <div class="cfg-cabeca">
+              <h3>Nota do currículo</h3>
+              <p class="muted small-txt">Critérios de estágio e júnior de TI: contatos, projetos, resultados, competências e estrutura.</p>
+            </div>
+            <div class="nota-topo">
+              <div id="nota-ring"></div>
+              <div class="nota-texto">
+                <strong id="nota-classe">—</strong>
+                <span class="muted small-txt" id="nota-resumo"></span>
+              </div>
+            </div>
+            <div class="cfg-cabeca"><h4>Critérios</h4></div>
+            <div class="criterios" id="nota-criterios"></div>
+            <div class="cfg-cabeca"><h4>Melhorias, da mais importante para a menos</h4></div>
+            <ol class="melhorias" id="nota-melhorias"></ol>
+          </section>
+
+          <section class="cfg-sec" data-sec="dados">
+            <div class="cfg-cabeca">
+              <h3>Meus dados</h3>
+              <p class="muted small-txt">Usados para preencher formulários de candidatura e para o currículo.</p>
+            </div>
+            <form id="form-perfil" class="cfg-bloco form-grid" autocomplete="off">
+              <label class="f-full">Nome completo<input name="nome"></label>
+              <label>E-mail<input name="email" type="email"></label>
+              <label>Telefone / WhatsApp<input name="telefone"></label>
+              <label>Cidade<input name="cidade" placeholder="Ex.: Recife"></label>
+              <label>Estado
+                <select name="estado">
+                  <option value="">Selecione</option>
+                </select>
+              </label>
+              <label>LinkedIn<input name="linkedin" placeholder="https://linkedin.com/in/..."></label>
+              <label>GitHub<input name="github" placeholder="https://github.com/..."></label>
+              <label>Portfólio<input name="portfolio" placeholder="https://..."></label>
+              <label>Pretensão salarial<input name="pretensao" placeholder="Ex.: R$ 1.500"></label>
+              <div class="toggles f-full">
+                <label class="toggle"><input type="checkbox" name="aceitaHomeOffice"><span></span>Aceito home office</label>
+                <label class="toggle"><input type="checkbox" name="aceitaPresencial"><span></span>Aceito presencial / híbrido</label>
+              </div>
+              <div class="f-full actions-end">
+                <button type="submit" class="btn primary">Salvar dados</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="cfg-sec" data-sec="skills">
+            <div class="cfg-cabeca">
+              <h3>Competências</h3>
+              <p class="muted small-txt">Encontradas no seu currículo. Remova as que não quer mostrar ou adicione outras.</p>
+            </div>
+            <div class="cfg-bloco">
+              <div class="chips" id="chips-skills"></div>
+              <div class="add-skill">
+                <input id="input-skill" placeholder="Adicionar competência (ex.: Figma)">
+                <button class="btn ghost small" id="btn-add-skill">+ Adicionar</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="cfg-sec" data-sec="respostas">
+            <div class="cfg-cabeca">
+              <h3>Respostas salvas para formulários</h3>
+              <p class="muted small-txt">Quando um formulário pedir algo que você já respondeu, o app usa a resposta salva. Apague as que não quiser.</p>
+            </div>
+            <div id="lista-respostas" class="respostas"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CANDIDATURAS ===== -->
+    <section class="view" id="view-candidaturas">
+      <header class="topbar">
+        <div>
+          <h2>Candidaturas</h2>
+          <p class="sub">Histórico das vagas em que você se inscreveu.</p>
+        </div>
+      </header>
+      <div id="lembretes" class="lembretes"></div>
+      <div id="lista-cand" class="cand-lista"></div>
+    </section>
+
+    <!-- ===== RESPOSTAS POR EMAIL ===== -->
+    <section class="view" id="view-emails">
+      <header class="topbar">
+        <div>
+          <h2>Respostas por email</h2>
+          <p class="sub">Lê seu Gmail só quando você clica em Atualizar. Mostra as respostas de empresas ligadas às suas candidaturas.</p>
+        </div>
+        <div class="top-actions" id="em-acoes"></div>
+      </header>
+      <div id="em-conteudo" class="em-conteudo"></div>
+    </section>
+
+    <!-- ===== CONFIG ===== -->
+    <section class="view" id="view-config">
+      <header class="topbar">
+        <div>
+          <h2>Configurações</h2>
+          <p class="sub">Organizadas por assunto. Salve no rodapé quando terminar.</p>
+        </div>
+      </header>
+
+      <div class="cfg-layout">
+        <nav class="cfg-nav">
+          <button class="cfg-tab on" data-sec="fontes"><span class="cfg-ico" data-icon="globo"></span><div><b>Fontes de vagas</b><small id="cfg-sub-fontes">—</small></div></button>
+          <button class="cfg-tab" data-sec="buscas"><span class="cfg-ico" data-icon="vagas"></span><div><b>Buscas e empresas</b><small id="cfg-sub-buscas">—</small></div></button>
+          <button class="cfg-tab" data-sec="alertas"><span class="cfg-ico" data-icon="sino"></span><div><b>Alertas de vagas</b><small id="cfg-sub-alertas">—</small></div></button>
+          <button class="cfg-tab" data-sec="prefs"><span class="cfg-ico" data-icon="config"></span><div><b>Preferências</b><small>Apresentação do app</small></div></button>
+        </nav>
+
+        <div class="cfg-main">
+          <section class="cfg-sec on" data-sec="fontes">
+            <div class="cfg-cabeca">
+              <h3>Fontes de vagas</h3>
+              <p class="muted small-txt">Ligue as fontes que quiser. As que pedem chave só funcionam depois que você colar a chave gratuita.</p>
+            </div>
+            <div id="lista-fontes"></div>
+          </section>
+
+          <section class="cfg-sec" data-sec="buscas">
+            <div class="cfg-cabeca">
+              <h3>Buscas e empresas</h3>
+              <p class="muted small-txt">Os termos são usados em cada busca de vagas. Um por linha.</p>
+            </div>
+            <div class="cfg-duas">
+              <div class="cfg-bloco">
+                <label>Termos em português (Adzuna, Careerjet)<textarea id="cfg-termos-pt" rows="7"></textarea></label>
+              </div>
+              <div class="cfg-bloco">
+                <label>Termos em inglês (Findwork, Remotive)<textarea id="cfg-termos-en" rows="7"></textarea></label>
+              </div>
+            </div>
+            <div class="cfg-bloco">
+              <h4>Empresas que você quer acompanhar</h4>
+              <p class="muted small-txt">Formato <b>plataforma: nome</b> (greenhouse, ashby ou lever). O nome é o final do link de vagas, por exemplo <i>boards.greenhouse.io/ebanx</i> → <b>greenhouse: ebanx</b>.</p>
+              <textarea id="cfg-empresas" rows="8"></textarea>
+            </div>
+          </section>
+
+          <section class="cfg-sec" data-sec="alertas">
+            <div class="cfg-cabeca">
+              <h3>Alertas de vagas</h3>
+              <p class="muted small-txt">Busca vagas em segundo plano e avisa pela notificação do Windows quando surgir uma vaga com boa compatibilidade. Cada vaga avisa só uma vez.</p>
+            </div>
+            <div class="cfg-bloco alertas-box">
+              <label class="toggle big"><input type="checkbox" id="al-ativo"><span></span> Avisar quando surgirem vagas boas</label>
+              <div class="alertas-linha">
+                <label>Buscar a cada
+                  <select id="al-freq">
+                    <option value="2">2 horas</option>
+                    <option value="4">4 horas</option>
+                    <option value="6">6 horas</option>
+                    <option value="12">12 horas</option>
+                    <option value="24">1 dia</option>
+                  </select>
+                </label>
+                <label>Avisar a partir de
+                  <select id="al-min">
+                    <option value="60">60% de compatibilidade</option>
+                    <option value="70">70%</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                  </select>
+                </label>
+              </div>
+              <p class="muted small-txt">Com o alerta ligado, fechar a janela deixa o VagaTI na bandeja do Windows (perto do relógio). Para encerrar, clique com o botão direito no ícone e escolha “Sair”.</p>
+              <div class="alertas-status" id="al-status"></div>
+              <div class="actions-end">
+                <button class="btn ghost small" id="btn-testar-alertas"> Buscar agora</button>
+                <button class="btn primary small" id="btn-salvar-alertas">Salvar alertas</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="cfg-sec" data-sec="prefs">
+            <div class="cfg-cabeca">
+              <h3>Preferências</h3>
+              <p class="muted small-txt">Apresentação e opções gerais do app.</p>
+            </div>
+            <div class="cfg-bloco">
+              <b>Apresentação do app</b>
+              <p class="muted small-txt">Veja de novo o que o VagaTI faz e os primeiros passos.</p>
+              <div class="actions-end">
+                <button class="btn outline small" id="btn-ver-boas-vindas"> Ver apresentação</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="cfg-barra">
+        <span class="muted small-txt">Fontes, buscas e preferências só valem depois de salvar.</span>
+        <button class="btn primary" id="btn-salvar-cfg">Salvar configurações</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TELA DE BOAS-VINDAS -->
+<div class="welcome" id="welcome" hidden>
+  
+  <div class="welcome-box">
+    <div class="wel-slides">
+
+      <!-- 1 · Apresentação -->
+      <section class="wel-slide on" data-slide="0">
+        <div class="wel-hero">
+          <div class="wel-logo-wrap">
+            <div class="wel-anel"></div>
+            <div class="wel-logo-big"><img src="logo.png" alt="VagaTI"></div>
+          </div>
+          <span class="wel-selo">Bem-vindo</span>
+          <h1>Sua próxima vaga de TI,<br><span class="grad-txt">sem perder tempo.</span></h1>
+          <p>O VagaTI encontra estágios e vagas júnior que combinam com você, mostra o que falta para se candidatar e faz boa parte do trabalho repetitivo.</p>
+          <div class="wel-pilulas">
+            <span>Home office primeiro</span>
+            <span>Vagas perto de você</span>
+            <span>Compatibilidade exata</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · O que faz -->
+      <section class="wel-slide" data-slide="1">
+        <span class="wel-selo">O que ele faz</span>
+        <h2 class="wel-titulo">Cinco ferramentas em um só lugar</h2>
+        <div class="wel-feats">
+          <div class="feat" style="--c:#c5f15c"><div class="feat-ico" data-icon="vagas"></div><b>Vagas de vários lugares</b><p>Sites de emprego, empresas e vagas remotas numa lista só, sem repetição.</p></div>
+          <div class="feat" style="--c:#7fb8e0"><div class="feat-ico" data-icon="grafico"></div><b>Compatibilidade exata</b><p>Veja quanto da vaga você já tem e o que exatamente falta.</p></div>
+          <div class="feat" style="--c:#5fd39a"><div class="feat-ico" data-icon="perfil"></div><b>Currículo sob medida</b><p>Um PDF para cada vaga, só com o que é verdade.</p></div>
+          <div class="feat" style="--c:#e9b44c"><div class="feat-ico" data-icon="estudos"></div><b>Plano de estudos</b><p>Veja o que falta em cada vaga e transforme isso num roteiro de estudo.</p></div>
+          <div class="feat" style="--c:#f472b6"><div class="feat-ico" data-icon="emails"></div><b>Respostas no seu Gmail</b><p>Veja as respostas dos recrutadores quando quiser, sem sair do app.</p></div>
+        </div>
+      </section>
+
+      <!-- 3 · Antes e depois -->
+      <section class="wel-slide" data-slide="2">
+        <span class="wel-selo">Na sua rotina</span>
+        <h2 class="wel-titulo">Antes e depois do VagaTI</h2>
+        <div class="wel-antesdepois">
+          <div class="ad-cab"><span>Sem o VagaTI</span><span></span><span>Com o VagaTI</span></div>
+          <div class="ad-linha"><span class="ad-antes">Procurar vagas em vários sites</span><i data-icon="seta"></i><span class="ad-depois">Uma lista só, com home office primeiro</span></div>
+          <div class="ad-linha"><span class="ad-antes">Descobrir só depois o que a vaga pedia</span><i data-icon="seta"></i><span class="ad-depois">O que falta aparece em cada vaga, com a compatibilidade</span></div>
+          <div class="ad-linha"><span class="ad-antes">Não saber se está pronto para a vaga</span><i data-icon="seta"></i><span class="ad-depois">Compatibilidade e nota do currículo</span></div>
+          <div class="ad-linha"><span class="ad-antes">Perder respostas de recrutadores</span><i data-icon="seta"></i><span class="ad-depois">Respostas do Gmail reunidas no app</span></div>
+          <div class="ad-linha"><span class="ad-antes">Mandar o mesmo currículo para tudo</span><i data-icon="seta"></i><span class="ad-depois">Um currículo adaptado a cada vaga, sem inventar nada</span></div>
+        </div>
+        <p class="wel-nota">Você ganha tempo e foco. A decisão final de cada candidatura continua sendo sua.</p>
+      </section>
+
+      <!-- 4 · Primeiros passos -->
+      <section class="wel-slide" data-slide="3">
+        <span class="wel-selo">Primeiros passos</span>
+        <h2 class="wel-titulo">Como funciona, em quatro passos</h2>
+        <ol class="wel-trilha">
+          <li><span class="trilha-n">1</span><div><b>Anexe seu currículo</b><p>Em “Currículo &amp; dados”. O app lê e encontra suas competências.</p></div></li>
+          <li><span class="trilha-n">2</span><div><b>Veja a sua nota</b><p>Confira as melhorias, do ponto mais importante ao menos.</p></div></li>
+          <li><span class="trilha-n">3</span><div><b>Busque e compare vagas</b><p>Em “Vagas”, veja a compatibilidade e o que falta para cada uma.</p></div></li>
+          <li><span class="trilha-n">4</span><div><b>Candidate-se</b><p>Abra a vaga, confira e envie pelo site. O app guarda o seu histórico.</p></div></li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="wel-rodape">
+      <button class="btn ghost small" id="wel-anterior">← Voltar</button>
+      <div class="wel-dots" id="wel-dots"></div>
+      <div class="wel-acoes-dir">
+        <label class="wel-check"><input type="checkbox" id="wel-mostrar" checked><span></span>Mostrar ao abrir</label>
+        <button class="btn primary" id="wel-proximo">Próximo →</button>
+        <button class="btn primary wel-comecar" id="wel-comecar" hidden>Começar </button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- MODAL: O QUE ESTÁ FALTANDO -->
+<div class="overlay" id="modal-falta" hidden>
+  <div class="modal falta">
+    <div class="modal-head">
+      <div>
+        <span class="pill">Compatibilidade</span>
+        <h3 id="fa-titulo">Vaga</h3>
+        <p class="muted" id="fa-empresa"></p>
+      </div>
+      <button class="icon-btn" id="fa-fechar" title="Fechar">✕</button>
+    </div>
+
+    <div class="fa-topo">
+      <div id="fa-ring"></div>
+      <div class="fa-formula" id="fa-formula"></div>
+    </div>
+
+    <h4 class="fa-h">Competências exigidas pela vaga</h4>
+    <div class="fa-lista" id="fa-lista"></div>
+
+    <div class="actions-end">
+      <button class="btn ghost" id="fa-ok">Fechar</button>
+      <button class="btn primary" id="fa-responder">Responder pendências</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADAPTAR CURRÍCULO -->
+<div class="overlay" id="modal-adaptar" hidden>
+  <div class="modal adaptar">
+    <div class="modal-head">
+      <div>
+        <span class="pill">Adaptar currículo</span>
+        <h3 id="ad-titulo">Vaga</h3>
+        <p class="muted" id="ad-empresa"></p>
+      </div>
+      <button class="icon-btn" id="ad-fechar" title="Fechar">✕</button>
+    </div>
+
+    <div class="ad-topo">
+      <div id="ad-ring"></div>
+      <div class="ad-resumo">
+        <strong id="ad-status">Analisando…</strong>
+        <p class="muted small-txt" id="ad-msg"></p>
+        <div class="chips" id="ad-batidas"></div>
+      </div>
+    </div>
+
+    <div class="ad-grid">
+      <div class="card-mini">
+        <h4> Como um currículo perfeito deve ser</h4>
+        <ul class="checks" id="ad-checklist"></ul>
+      </div>
+      <div class="card-mini">
+        <h4> Confirme suas competências</h4>
+        <p class="muted small-txt">A vaga pede estas competências e elas não estão no seu currículo. Só entra no currículo o que for verdade. Diga se você tem.</p>
+        <div id="ad-pendencias" class="pendencias"></div>
+      </div>
+    </div>
+
+    <div class="actions-end ad-rodape">
+      <button class="btn ghost" id="ad-ok">Fechar</button>
+      <button class="btn outline" id="ad-abrir" hidden> Abrir último PDF</button>
+      <button class="btn primary" id="ad-gerar"> Gerar currículo adaptado (PDF)</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: COLAR VAGA ENCONTRADA FORA DO APP -->
+<div class="overlay" id="modal-colar" hidden>
+  <div class="modal colar">
+    <div class="modal-head">
+      <div>
+        <span class="pill">Vaga encontrada fora</span>
+        <h3>Colar vaga</h3>
+        <p class="muted small-txt">Copie o texto da vaga no Google ou no LinkedIn e cole aqui. O app calcula a compatibilidade com o seu currículo.</p>
+      </div>
+      <button class="icon-btn" id="cl-fechar" title="Fechar">✕</button>
+    </div>
+
+    <div class="colar-grid">
+      <label>Título da vaga *<input id="cl-titulo" maxlength="160" placeholder="Ex.: Estágio em Desenvolvimento Web"></label>
+      <label>Empresa<input id="cl-empresa" maxlength="120" placeholder="Nome da empresa"></label>
+      <label>Local<input id="cl-local" maxlength="120" placeholder="Ex.: Recife, PE"></label>
+      <label>Link da vaga<input id="cl-url" placeholder="https://…"></label>
+    </div>
+    <label class="toggle"><input type="checkbox" id="cl-remoto"><span></span> Vaga remota (home office)</label>
+    <label>Descrição completa *<textarea id="cl-descricao" rows="10" placeholder="Cole aqui o texto inteiro da vaga (requisitos, responsabilidades, benefícios)"></textarea></label>
+
+    <div class="actions-end">
+      <button class="btn ghost" id="cl-cancelar">Cancelar</button>
+      <button class="btn primary" id="cl-salvar">Adicionar à lista</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CARTA E PREPARO PARA ENTREVISTA -->
+<div class="overlay" id="modal-preparo" hidden>
+  <div class="modal preparo">
+    <div class="modal-head">
+      <div>
+        <span class="pill">Carta e entrevista</span>
+        <h3 id="pr-titulo">Vaga</h3>
+        <p class="muted" id="pr-empresa"></p>
+      </div>
+      <button class="icon-btn" id="pr-fechar" title="Fechar">✕</button>
+    </div>
+
+    <div class="prep-grid">
+      <div>
+        <h4>Carta de apresentação</h4>
+        <textarea class="prep-carta" id="pr-carta"></textarea>
+        <div class="prep-acoes">
+          <button class="btn outline small" id="pr-copiar"> Copiar carta</button>
+          <button class="btn ghost small" id="pr-salvar"> Salvar em .txt</button>
+        </div>
+      </div>
+      <div>
+        <h4>Perguntas prováveis na entrevista</h4>
+        <div id="pr-perguntas"></div>
+      </div>
+    </div>
+    <p class="prep-aviso">A carta e as respostas usam só o que está no seu currículo e nas competências que você confirmou. Revise antes de enviar.</p>
+
+    <div class="actions-end">
+      <button class="btn primary" id="pr-ok">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TUTORIAL (vídeo ou passo a passo animado) -->
+<div class="overlay" id="modal-tutorial" hidden>
+  <div class="modal tutorial">
+    <div class="modal-head">
+      <div>
+        <span class="pill">Tutorial · <span id="tut-fonte"></span></span>
+        <h3 id="tut-titulo">Como pegar a chave</h3>
+      </div>
+      <button class="icon-btn" id="tut-fechar" title="Fechar">✕</button>
+    </div>
+
+    <video id="tut-video" class="tut-video" controls hidden></video>
+
+    <div id="tut-slides" class="tut-slides">
+      <div class="tut-stage" id="tut-stage"></div>
+      <div class="tut-progress"><div id="tut-bar"></div></div>
+      <div class="tut-nav">
+        <button class="btn ghost small" id="tut-ant">← Anterior</button>
+        <span class="muted small-txt" id="tut-contador"></span>
+        <div class="tut-nav-dir">
+          <button class="btn ghost small" id="tut-play"> Pausar</button>
+          <button class="btn primary small" id="tut-prox">Próximo →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions-end">
+      <button class="btn primary" id="tut-ok">Entendi</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

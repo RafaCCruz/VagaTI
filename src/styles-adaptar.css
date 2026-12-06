@@ -1,0 +1,52 @@
+/* ===== Adaptar currículo ===== */
+.modal.adaptar { width: min(860px, 94vw); }
+.ad-topo {
+  display: flex; gap: 20px; align-items: center;
+  background: rgba(197, 241, 92, 0.18);
+  border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+}
+.ad-topo .ring.lg { width: 110px; height: 110px; }
+.ad-topo .ring.lg::before { inset: 10px; }
+.ad-topo .ring.lg span { font-size: 26px; }
+.ad-resumo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ad-resumo strong { font-size: 16px; }
+.ad-resumo .chips { margin-top: 4px; }
+
+.ad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card-mini {
+  background: rgba(8, 11, 22, 0.45); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.card-mini h4 { font-size: 13.5px; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.checks li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 12.5px; line-height: 1.4; }
+.checks .ok, .checks .no {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; margin-top: 1px;
+}
+.checks .ok { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+.checks .no { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+.checks small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+
+.pendencias { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+.pend {
+  border: 1px solid rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.06);
+  border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.pend-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pend-top b { font-size: 13.5px; }
+.pend-acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.pend-acoes .btn { padding: 6px 11px; font-size: 12px; }
+.pend-desc { display: none; flex-direction: column; gap: 6px; }
+.pend-desc.aberto { display: flex; }
+.pend-desc textarea { min-height: 60px; font-size: 13px; }
+.pend-desc small { color: var(--muted); font-size: 11.5px; }
+.pend.feito { border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.07); }
+.pend.nao { opacity: .55; }
+.vazio-pend { color: var(--muted); font-size: 12.5px; }
+
+.ad-rodape { margin-top: 2px; }
+
+@media (max-width: 760px) {
+  .ad-grid { grid-template-columns: 1fr; }
+  .ad-topo { flex-direction: column; }
+}

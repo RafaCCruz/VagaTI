@@ -1,0 +1,62 @@
+/* ===== Configurações: menu lateral + seções ===== */
+#view-config { overflow: hidden; }
+.cfg-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; }
+
+.cfg-nav { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; align-content: start; }
+.cfg-tab {
+  display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+  color: var(--muted); transition: border-color .2s, background .2s, transform .15s;
+}
+.cfg-tab:hover { transform: translateX(2px); color: var(--txt); }
+.cfg-tab b { display: block; color: var(--txt); font-size: 13.5px; }
+.cfg-tab small { display: block; font-size: 11.5px; margin-top: 2px; color: var(--muted); }
+.cfg-tab.on {
+  border-color: rgba(197, 241, 92, 0.6);
+  background: rgba(197, 241, 92, 0.22);
+  box-shadow: inset 3px 0 0 var(--violet);
+}
+.cfg-tab.on b { color: #fff; }
+.cfg-ico {
+  width: 34px; height: 34px; border-radius: 11px; flex: none; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.06); font-size: 16px;
+}
+
+.cfg-main { overflow-y: auto; padding-right: 8px; min-height: 0; }
+.cfg-sec { display: none; flex-direction: column; gap: 14px; padding-bottom: 12px; }
+.cfg-sec.on { display: flex; animation: fade .25s ease; }
+.cfg-cabeca h3 { font-size: 18px; }
+.cfg-cabeca p { margin-top: 4px; }
+.cfg-cabeca + .cfg-bloco, .cfg-cabeca + #lista-fontes { margin-top: 2px; }
+
+.cfg-bloco {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.cfg-bloco h4 { font-size: 14px; }
+.cfg-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.cfg-barra {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 12px; padding: 12px 16px; border-radius: 14px;
+  background: rgba(15, 21, 39, 0.92); border: 1px solid var(--line);
+}
+
+/* fontes agrupadas */
+.cfg-grupo { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 2px; flex-wrap: wrap; }
+.cfg-grupo b { font-size: 13px; }
+.cfg-grupo small { color: var(--muted); font-size: 11.5px; }
+.fontes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.fontes-grid .fonte { grid-template-columns: 1fr; gap: 8px; height: 100%; }
+.fontes-grid .fonte-acoes {
+  grid-row: auto; grid-column: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px;
+}
+.fontes-grid .fonte-campos { grid-template-columns: 1fr; }
+.fontes-grid .fonte-nome { font-size: 13.5px; }
+
+@media (max-width: 1000px) {
+  .cfg-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .cfg-nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+  .cfg-tab { min-width: 210px; }
+  .cfg-duas { grid-template-columns: 1fr; }
+}
