@@ -1,37 +1,53 @@
-# VagaTI · Vagas de TI para Estágio e Júnior
+<p align="center">
+  <img src="src/logo.png" width="104" alt="Logo do VagaTI">
+</p>
 
-App para Windows que:
+<h1 align="center">VagaTI</h1>
 
-- lê seu currículo (PDF, DOCX ou TXT) e extrai suas competências;
-- busca vagas de **Estágio** e **Júnior** em várias fontes, numa lista só e sem repetição;
-- mostra a **compatibilidade** com cada vaga (quanto do que ela pede você já tem) e o que falta;
-- separa as vagas em **Home office** (prioridade), **Perto de você**, **Na sua região** e **Longe**;
-- mostra a descrição completa da vaga, dividida em Sobre, Responsabilidades, Requisitos e Benefícios;
-- gera um **currículo adaptado** para cada vaga (PDF), só com o que é verdade;
-- dá uma **nota** ao seu currículo, com as melhorias por prioridade, e mostra uma **prévia** do currículo;
-- lê as **respostas de recrutadores** no seu Gmail (só quando você pede) e reúne vagas recebidas por email;
-- acompanha cada candidatura com **prazo, data de entrevista e anotações**, mostra **lembretes** e gera um **evento de agenda** (.ics) para entrevistas e prazos;
-- gera uma **carta de apresentação** e **perguntas prováveis de entrevista** para cada vaga, usando só o que está no seu currículo;
-- pode **avisar pela notificação do Windows** quando surgir uma vaga com boa compatibilidade (opcional);
-- abre numa tela **Início** com o resumo do seu momento: vagas para você, candidaturas em andamento, respostas do email, próximos prazos e os melhores encaixes;
-- mostra **Mercado e lacunas**: quais competências as vagas que você vê mais pedem, o que você já tem e o que falta;
-- gera um **Plano de estudos** de quatro semanas com as lacunas que têm recurso gratuito, com caixas para marcar o que já concluiu;
-- guarda tudo no seu computador: dados, currículo, respostas e histórico de candidaturas continuam salvos ao fechar e abrir o app.
+<p align="center">
+  <strong>Encontre estágios e vagas júnior de TI que combinam com o seu currículo.</strong><br>
+  Mostra o que falta para cada vaga, adapta o currículo a ela e acompanha suas candidaturas, tudo no seu computador.
+</p>
 
-## Como baixar
+<p align="center">
+  <img alt="Plataforma: Windows" src="https://img.shields.io/badge/plataforma-Windows%2010%20%2F%2011-0078D6">
+  <img alt="Feito com Electron" src="https://img.shields.io/badge/feito%20com-Electron-47848F">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-LTS-339933">
+  <img alt="Licença: a definir" src="https://img.shields.io/badge/licen%C3%A7a-a%20definir-lightgrey">
+</p>
 
-### Opção 1: usar o app (Windows, sem instalar nada)
+---
 
-1. Abra a página de [releases](https://github.com/RafaCCruz/VagaTI/releases).
-2. Baixe o arquivo `VagaTI-1.0.0.exe` da versão mais recente.
-3. Dê dois cliques no arquivo. Ele é portátil: não precisa instalar.
-4. Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**. Esse aviso aparece porque o app não tem assinatura digital paga.
+## Sumário
 
-Requisito: Windows 10 ou 11 com o Microsoft Edge ou o Google Chrome instalado.
+- [Baixar e usar](#baixar-e-usar)
+- [Primeiros passos](#primeiros-passos)
+- [O que o app faz](#o-que-o-app-faz)
+- [Fontes de vagas](#fontes-de-vagas)
+- [Privacidade e dados](#privacidade-e-dados)
+- [Limites conhecidos](#limites-conhecidos)
+- [Para desenvolvedores](#para-desenvolvedores)
+- [Licença](#licença)
 
-### Opção 2: rodar pelo código (para quem programa)
+---
 
-Requisitos: [Git](https://git-scm.com) e [Node.js LTS](https://nodejs.org).
+## Baixar e usar
+
+### Opção 1: usar o app (recomendado)
+
+Não precisa instalar nada.
+
+1. Abra a [página de releases](https://github.com/RafaCCruz/VagaTI/releases).
+2. Baixe o arquivo **`VagaTI-1.0.0.exe`** da versão mais recente.
+3. Dê dois cliques nele.
+
+> **Aviso do Windows:** na primeira vez, o Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**. Esse aviso aparece porque o app não tem assinatura digital.
+
+**Requisitos:** Windows 10 ou 11, com o Microsoft Edge ou o Google Chrome instalado (o app usa um deles para abrir as vagas).
+
+### Opção 2: rodar pelo código
+
+Para quem programa. Requisitos: [Git](https://git-scm.com) e [Node.js LTS](https://nodejs.org).
 
 ```bash
 git clone https://github.com/RafaCCruz/VagaTI.git
@@ -40,101 +56,139 @@ npm install
 npm start
 ```
 
-Depois do primeiro `npm install`, você também pode abrir o app com dois cliques em `Iniciar VagaTI.bat`.
+Depois do primeiro `npm install`, o arquivo `Iniciar VagaTI.bat` abre o app com dois cliques.
 
-## Como rodar
+---
 
-Pré-requisitos: **Node.js LTS** e **Microsoft Edge** ou Google Chrome.
+## Primeiros passos
 
-```bash
-npm install
-npm start
-```
+Quando o app abre, uma apresentação de quatro telas explica o essencial. Depois, siga esta ordem:
 
-Ou dê duplo clique em **`Iniciar VagaTI.bat`**.
+1. **Anexe seu currículo** em *Currículo & dados* (PDF, DOCX ou TXT). O app lê e identifica suas competências.
+2. **Confirme as competências.** Para cada vaga que pede algo que não está no seu currículo, o app pergunta se você tem. Só entra no currículo adaptado o que você confirmar.
+3. **Informe cidade e estado** também em *Currículo & dados*. É isso que separa as vagas em *Perto de você*, *Na sua região* e *Longe*.
+4. **Ligue as fontes** em *Configurações* e cole as chaves gratuitas, se quiser mais vagas (veja [Fontes de vagas](#fontes-de-vagas)).
+5. **Busque vagas** na aba *Vagas*. A busca leva alguns segundos. Depois disso, o botão *Atualizar* refaz a busca sem usar o cache.
 
-## Configuração (uma vez)
+---
 
-1. **Fontes de vagas:** em **Configurações → Fontes de vagas** você liga ou desliga cada fonte. As fontes Brasil e internacional pedem uma chave gratuita; o botão **“Como pegar a chave”** mostra o passo a passo.
-2. **Seus dados:** em **Currículo & dados**, anexe o currículo, confira os dados extraídos e informe cidade e estado (usado para separar vagas perto e longe).
-3. **Gmail (opcional):** em **Respostas por email**, conecte sua conta com uma senha de app do Google. O passo a passo está na própria tela.
+## O que o app faz
+
+| Recurso | Como funciona |
+|---|---|
+| **Início** | Resumo do seu momento: vagas para você, candidaturas em andamento, respostas do email, próximos prazos e os melhores encaixes. |
+| **Vagas** | Lista de estágios e vagas júnior, com home office primeiro, depois as vagas da sua cidade, da região e as de outros estados. |
+| **Compatibilidade** | Mostra a porcentagem de competências da vaga que você já tem e a lista do que falta. |
+| **Currículo adaptado** | Gera um PDF para cada vaga, reorganizado para destacar o que é relevante. Não acrescenta nenhuma competência que você não confirmou. |
+| **Nota do currículo** | Avalia estrutura e conteúdo, com melhorias por prioridade, e mostra a prévia do documento. |
+| **Carta e entrevista** | Uma carta de apresentação editável e perguntas prováveis de entrevista, com dicas baseadas no seu currículo. |
+| **Candidaturas** | Histórico com status, prazo para responder, data da entrevista e anotações. |
+| **Agenda** | Cria um evento (.ics) para o prazo ou a entrevista, que abre no calendário do Windows, com aviso 30 minutos antes. |
+| **Respostas por email** | Lê o seu Gmail só quando você clica em *Atualizar* e reúne as respostas ligadas às suas candidaturas e as vagas recebidas por email. |
+| **Mercado e lacunas** | Mostra as competências que as vagas da sua lista mais pedem, o que você já tem e o que falta. |
+| **Plano de estudos** | Um plano de seis semanas no máximo, com um projeto prático e cursos gratuitos por competência, e caixas para marcar o progresso. |
+| **Alertas** | Busca vagas em segundo plano e avisa pela notificação do Windows quando surge uma vaga com a compatibilidade que você escolheu. |
+
+### Como a compatibilidade é calculada
+
+- **85%** pelas competências: cada competência obrigatória vale 1 ponto e cada uma marcada como diferencial vale 0,4.
+- **15%** pelo nível: vagas com estágio ou júnior no título recebem a pontuação cheia.
+- Para chegar a **100%**, você precisa ter todas as competências obrigatórias da vaga.
+- Se a vaga traz menos de três competências reconhecíveis no texto, a porcentagem é limitada a 75%, e o detalhe avisa que ela é provisória. Assim, um 100% sempre tem informação por trás.
+
+### Vagas de fora do app (Google, LinkedIn e sites de empresas)
+
+- **Colar vaga:** encontrou uma vaga no Google, no LinkedIn ou no site de uma empresa? Copie o texto dela e cole em *Colar vaga*. Ela entra na sua lista com a compatibilidade calculada.
+- **Atalhos:** os botões *Google* e *LinkedIn* abrem a busca no seu navegador, já com estágio e as suas competências.
+
+### Alertas em segundo plano
+
+Em *Configurações → Alertas de vagas* você escolhe a frequência (de 2 horas a 1 dia) e a compatibilidade mínima (60% a 90%). Cada vaga avisa uma única vez. Com o alerta ligado, fechar a janela deixa o app na bandeja do Windows, perto do relógio.
+
+---
 
 ## Fontes de vagas
 
 | Fonte | Tipo | Precisa de chave? |
 |---|---|---|
 | Remotive, Himalayas, Jobicy, RemoteOK, Working Nomads, Arbeitnow | Vagas remotas | Não |
-| Sites de carreiras de empresas (Greenhouse, Ashby, Lever) | Empresas que você escolhe (já vêm 13 empresas brasileiras e de tecnologia) | Não |
-| Adzuna | Brasil (presencial e remoto) | Sim, gratuita |
-| Careerjet | Brasil | Sim, chave de parceiro |
+| Sites de carreiras de empresas (Greenhouse, Ashby e Lever) | Empresas que você escolhe | Não |
+| Adzuna | Brasil, presencial e remoto | Sim, gratuita |
 | Findwork | Internacional, muitas remotas | Sim, gratuita |
+| Careerjet | Agregador com resultados no Brasil | Sim, chave de parceiro |
 
-As buscas usam os termos de **Configurações → Buscas e empresas**. Os resultados ficam em cache por 6 horas; use **Atualizar** para buscar na hora.
+As buscas usam os termos de *Configurações → Buscas e empresas*. Os resultados ficam em cache por 6 horas. Para buscar agora, use *Atualizar*.
 
-## Vagas encontradas fora do app (Google, LinkedIn, site da empresa)
+**Como colar uma chave:** em *Configurações → Fontes de vagas*, clique em *Colar chave* ao lado da fonte e depois em *Salvar configurações*. Se a fonte tiver o botão *Como pegar a chave*, ele mostra o passo a passo.
 
-O app não lê o LinkedIn nem o Google automaticamente: o LinkedIn proíbe raspagem nos termos de uso, e o Google fechou a API de busca para novos projetos. Por isso o caminho é você trazer a vaga:
+---
 
-1. Na aba **Vagas**, clique em **🔎 Buscar no Google** ou **💼 Buscar no LinkedIn**. O app abre a busca no seu navegador, com estágio e as suas duas principais competências.
-2. Ao achar uma vaga, copie o texto dela (a descrição inteira) e clique em **＋ Colar vaga**.
-3. O app calcula a compatibilidade e a vaga aparece na lista, com a etiqueta de fonte "Manual". Ela não passa pelo filtro de nível, então vaga sem a palavra "estágio" ou "júnior" também aparece.
+## Privacidade e dados
 
-Vagas coladas ficam na lista até você removê-las pelo botão **🗑 Remover vaga colada**.
+- **Tudo fica no seu computador.** Os dados, o currículo, as vagas e os PDFs gerados ficam em `%APPDATA%\VagaTI`, no arquivo `vagati-dados.json`.
+- **Senhas e chaves são criptografadas** pelo próprio Windows, usando a proteção de dados do sistema.
+- **O Gmail usa uma senha de app** (16 letras), não a sua senha. Você cria essa senha na sua conta do Google, e o app só lê as mensagens quando você clica em *Atualizar*.
+- **Nenhum dado vai para servidores do VagaTI**, porque o app não tem servidor. O app só se conecta às fontes de vagas, ao seu Gmail e às chaves que você cadastrar.
+- **Backup:** copie a pasta `%APPDATA%\VagaTI` para guardar seus dados.
 
-## Como funciona a compatibilidade
+---
 
-A compatibilidade é o percentual das competências exigidas pela vaga que você tem:
+## Limites conhecidos
 
-- **85%** pelas competências: quantas das exigidas você possui;
-- **15%** pelo nível: vagas marcadas como estágio ou júnior no título.
+- **LinkedIn:** não há integração automática, porque o LinkedIn não oferece API pública de busca e proíbe a raspagem de dados nos termos de uso. Use os atalhos e a opção *Colar vaga*.
+- **Gupy, Indeed, Vagas.com e InfoJobs:** não estão nas fontes automáticas pelo mesmo motivo: não oferecem acesso público para busca.
+- **Careerjet** só traz vagas depois que você cadastra uma chave de parceiro.
+- **Executável sem assinatura digital:** o Windows mostra um aviso na primeira abertura (veja [Baixar e usar](#baixar-e-usar)).
+- **Apenas Windows:** o app foi feito para Windows. Ele não roda em celulares.
+- **Nota do currículo:** é uma avaliação por regras sobre o texto. Mede estrutura e conteúdo, não a qualidade da escrita.
 
-Quando a vaga traz menos de três competências reconhecíveis no texto, a porcentagem fica limitada a 75% e o detalhe avisa que ela é provisória. Assim um 100% sempre tem informação por trás.
+---
 
-Para chegar a 100%, todas as competências da vaga precisam ser suas. O app pergunta sobre cada uma que não estiver no seu currículo (“Tenho” ou “Não tenho”). Só entra no currículo o que você confirmar.
+## Para desenvolvedores
 
-## Acompanhamento das candidaturas
+### Estrutura
 
-Na aba **Candidaturas**, cada vaga tem o painel **Prazo, entrevista e anotações**:
-
-- **Prazo para responder** e **data da entrevista** geram lembretes no topo da aba (prazo em até 3 dias ou vencido, entrevista nas próximas 72 horas, e follow-up após 7 dias sem resposta).
-- **📅 Agenda** cria um arquivo `.ics` que abre no Outlook, Google Agenda ou Calendário do Windows, com aviso 30 minutos antes.
-
-## Carta e preparo para entrevista
-
-No detalhe da vaga, **✉️ Carta e entrevista** mostra uma carta de apresentação editável e perguntas prováveis, com dicas. A carta usa só o seu nome, contatos e as competências que você confirmou. Quando você não tem uma competência exigida, a pergunta sugere uma resposta honesta, sem inventar experiência.
-
-## Alertas de vagas
-
-Em **Configurações → Alertas de vagas** você liga o aviso, escolhe a frequência (de 2 horas a 1 dia) e a compatibilidade mínima (60% a 90%). Com o alerta ligado:
-
-- o app busca vagas em segundo plano e avisa pela notificação do Windows;
-- cada vaga avisa uma única vez;
-- fechar a janela deixa o VagaTI na bandeja do Windows, perto do relógio.
-
-Ao ligar o alerta, as vagas que já estão na lista não geram aviso: só as que chegarem depois.
-
-## Testes
-
-```bash
-npm test
+```
+main.js              processo principal: busca, banco de dados local, alertas e IPC
+preload.js           ponte segura entre a interface e o processo principal
+src/                 interface (HTML, JavaScript e CSS)
+  design.css         tokens e componentes do sistema visual
+  icons.js           conjunto de ícones próprio
+lib/                 regras do app, sem interface
+  matcher.js         compatibilidade e localização
+  skills.js          dicionário de competências
+  tailor.js          currículo adaptado (PDF)
+  nota-cv.js         nota e melhorias do currículo
+  email.js           leitura do Gmail e classificação das respostas
+  fontes.js          provedores de vagas
+  mercado.js         análise de mercado e plano de estudos
+  recursos.js        cursos gratuitos e projetos por competência
+  agenda.js          eventos .ics e lembretes
+  alertas.js         regra dos avisos em segundo plano
+  preparo.js         carta e perguntas de entrevista
+tests/               testes automatizados
+build/               ícones do aplicativo
 ```
 
-Testa as regras de compatibilidade, a leitura de seções do currículo, a classificação de emails, os alertas, a agenda e a carta.
+### Comandos
 
-## Onde ficam os dados
+| Comando | O que faz |
+|---|---|
+| `npm install` | Instala as dependências. |
+| `npm start` | Abre o app em modo de desenvolvimento. |
+| `npm test` | Roda os testes das regras (compatibilidade, currículo, emails, alertas, agenda, mercado e carta). |
+| `npm run build` | Gera o executável portátil em `dist/`. |
 
-Pasta do usuário do Windows: `%APPDATA%\VagaTI` (arquivo `vagati-dados.json`, currículos e PDFs gerados). A senha de app do Gmail e as chaves de API ficam criptografadas pelo Windows. Para fazer backup, copie essa pasta.
+### Tecnologias
 
-## Limites
+Electron, Node.js, imapflow e mailparser (Gmail), mammoth (DOCX), pdf-parse (PDF). A interface não usa framework: HTML, CSS e JavaScript puros.
 
-- **Sites de vagas sem API pública** (Gupy, LinkedIn, Indeed, Vagas.com) não entram na busca, porque não oferecem acesso oficial para isso.
-- **Vagas recebidas por email** dependem de o texto citar estágio ou júnior para aparecer no filtro de nível.
-- **A nota do currículo** é uma avaliação por regras sobre o texto. Ela mede estrutura e conteúdo, não a qualidade da escrita.
+### Contribuir
 
-## Gerar o executável (opcional)
+Sugestões e correções são bem-vindas. Abra uma *issue* descrevendo o problema e, se possível, os passos para reproduzi-lo. Antes de enviar um *pull request*, rode `npm test`.
 
-```bash
-npm run build
-```
+---
 
-Gera um `.exe` portátil em `dist/`, que pode ser copiado para outro computador com Windows.
+## Licença
+
+Este projeto ainda não tem uma licença de uso definida. Enquanto isso, o código é público para leitura, mas o uso, a cópia e a redistribuição dependem de autorização do autor.
