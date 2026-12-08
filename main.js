@@ -1,6 +1,6 @@
 // Processo principal do VagaTI (Electron)
 
-const { app, BrowserWindow, ipcMain, dialog, shell, Tray, Menu, Notification, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, Tray, Menu, Notification, nativeImage, safeStorage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -20,6 +20,7 @@ const preparo = require('./lib/preparo');
 const alertasLib = require('./lib/alertas');
 const manual = require('./lib/manual');
 const mercado = require('./lib/mercado');
+const { urlSegura, dentroDaPasta } = require('./lib/seguranca');
 
 // tela de boas-vindas ao abrir o app (ligada por padrão)
 ipcMain.handle('app:mostrarBoasVindas', (_e, valor) => {
@@ -30,16 +31,17 @@ ipcMain.handle('app:mostrarBoasVindas', (_e, valor) => {
 
 
 
-if (!app.requestSingleInstanceLock()) {
-  app.quit();
-}
+const instanciaUnica = app.requestSingleInstanceLock();
+if (!instanciaUnica) app.quit();
 
 let win = null;
 let bandeja = null;
 let saindo = false;
 let timerAlertas = null;
 let timerPrimeiraBusca = null;
+let buscandoAlertas = false;
 const SEIS_HORAS = 6 * 60 * 60 * 1000;
+const SETE_DIAS = 7 * 24 * 60 * 60 * 1000;
 const QUARENTA_E_CINCO_DIAS = 45 * 24 * 60 * 60 * 1000;
 // status que significam "já me candidatei": a vaga sai da busca
 const STATUS_CANDIDATADO = ['enviada', 'em_analise', 'entrevista', 'recusada'];
@@ -63,8 +65,16 @@ function criarJanela() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      sandbox: true,
     },
   });
+  // a interface nunca abre janelas nem navega para fora: links vão para o navegador do sistema
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    const ok = urlSegura(url);
+    if (ok) shell.openExternal(ok);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.loadFile(path.join(__dirname, 'src', 'index.html'));
   win.on('close', (e) => {
     if (!saindo && alertasAtivos()) {
@@ -83,7 +93,15 @@ app.on('second-instance', () => {
 });
 
 app.whenReady().then(() => {
-  store.init(dirDados());
+  if (!instanciaUnica) return; // segunda instância: não mexe nos dados
+  // chaves de API ficam criptografadas pelo Windows (quando disponível)
+  const cifra = safeStorage.isEncryptionAvailable()
+    ? {
+      encode: (t) => safeStorage.encryptString(t).toString('base64'),
+      decode: (t) => safeStorage.decryptString(Buffer.from(t, 'base64')),
+    }
+    : null;
+  store.init(dirDados(), cifra);
   app.setAppUserModelId('com.vagati.app');
   // tira da lista guardada as vagas antigas que não são de estágio ou júnior (sem sênior)
   dados().jobs = dados().jobs.filter(relevante);
@@ -175,6 +193,10 @@ async function emCache(chave, forcar, buscar) {
   if (!forcar && c && Date.now() - c.em < SEIS_HORAS) return c.itens;
   const itens = await buscar();
   d.cache[chave] = { em: Date.now(), itens };
+  // descarta buscas antigas (termos que você já mudou) para o arquivo não crescer sem limite
+  for (const k of Object.keys(d.cache)) {
+    if (Date.now() - (d.cache[k].em || 0) > SETE_DIAS) delete d.cache[k];
+  }
   return itens;
 }
 
@@ -425,7 +447,7 @@ ipcMain.handle('jobs:detail', async (_e, id) => {
   const d = dados();
   const v = acharVaga(id);
   let aviso = '';
-  if (!v.completa && v.descricaoParcial && v.url) {
+  if (!v.completa && v.descricaoParcial && urlSegura(v.url)) {
     try {
       v.descricao = await jobs.buscarDescricaoCompleta(v.url);
       v.completa = true;
@@ -579,6 +601,16 @@ function criarBandeja() {
 
 // roda a busca e avisa só sobre vagas novas com compatibilidade acima do mínimo
 async function rodarAlertas({ manual = false } = {}) {
+  if (buscandoAlertas) return { novos: 0, avisos: ['Já existe uma busca em andamento.'], manual };
+  buscandoAlertas = true;
+  try {
+    return await executarAlertas(manual);
+  } finally {
+    buscandoAlertas = false;
+  }
+}
+
+async function executarAlertas(manual) {
   const d = dados();
   const a = d.settings.alertas;
   const { avisos } = await buscarVagasTodas(false, ['estagio', 'junior']);
@@ -754,14 +786,14 @@ ipcMain.handle('vaga:removerColada', (_e, id) => {
 ipcMain.handle('apply:lembretes', () => agenda.lembretes(dados().applications));
 
 ipcMain.handle('url:open', (_e, url) => {
-  if (!/^https?:\/\//i.test(url)) throw new Error('Link inválido.');
-  return shell.openExternal(url);
+  const ok = urlSegura(url);
+  if (!ok) throw new Error('Link inválido.');
+  return shell.openExternal(ok);
 });
 
 ipcMain.handle('file:open', (_e, arquivo) => {
-  const raiz = dirDados();
-  const real = path.resolve(arquivo);
-  if (!real.startsWith(raiz)) throw new Error('Arquivo fora da pasta do app.');
+  const real = path.resolve(String(arquivo || ''));
+  if (!dentroDaPasta(dirDados(), real)) throw new Error('Arquivo fora da pasta do app.');
   return shell.openPath(real);
 });
 
@@ -769,7 +801,9 @@ ipcMain.handle('file:open', (_e, arquivo) => {
 
 ipcMain.handle('apply:manual', (_e, id) => {
   const v = acharVaga(id);
-  shell.openExternal(v.url);
+  const link = urlSegura(v.url);
+  if (!link) throw new Error('Esta vaga não tem um link válido para se candidatar.');
+  shell.openExternal(link);
   registrarCandidatura(v, 'manual', 'aguardando', 'Finalize a inscrição no site da vaga.');
   return true;
 });
@@ -787,7 +821,6 @@ ipcMain.handle('apply:status', (_e, { id, status }) => {
 // ---------- respostas por email (Gmail, IMAP com senha de app) ----------
 
 const email = require('./lib/email');
-const { safeStorage } = require('electron');
 
 function senhaSalva() {
   const c = dados().emailConfig;

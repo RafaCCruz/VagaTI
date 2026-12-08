@@ -251,3 +251,68 @@ test('email: descrição da vaga vem sem HTML nem links', () => {
   assert.ok(!/<|https?:\/\//.test(v.descricao));
   assert.ok(v.descricao.includes('Recife'));
 });
+
+// ---------- segurança e armazenamento ----------
+
+test('segurança: só links http(s) são abertos', () => {
+  const { urlSegura } = require('../lib/seguranca');
+  assert.equal(urlSegura('https://exemplo.com/vaga?id=1'), 'https://exemplo.com/vaga?id=1');
+  assert.equal(urlSegura('http://exemplo.com'), 'http://exemplo.com/');
+  for (const ruim of ['file:///C:/Windows/System32/calc.exe', 'javascript:alert(1)', 'ms-msdt:/x', '\\\\servidor\\pasta', 'exemplo.com', '', null, undefined]) {
+    assert.equal(urlSegura(ruim), null, String(ruim));
+  }
+});
+
+test('segurança: arquivo precisa estar dentro da pasta do app', () => {
+  const path = require('node:path');
+  const { dentroDaPasta } = require('../lib/seguranca');
+  const raiz = path.resolve('dados', 'VagaTI');
+  assert.equal(dentroDaPasta(raiz, path.join(raiz, 'curriculos', 'a.pdf')), true);
+  assert.equal(dentroDaPasta(raiz, raiz), false);
+  assert.equal(dentroDaPasta(raiz, path.join(raiz + '-outra', 'a.pdf')), false); // prefixo parecido
+  assert.equal(dentroDaPasta(raiz, path.join(raiz, '..', 'segredo.txt')), false);
+  assert.equal(dentroDaPasta(raiz, path.join(raiz, 'a', '..', '..', 'x')), false);
+});
+
+test('armazenamento: chaves criptografadas no disco e arquivo corrompido guardado', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const store = require('../lib/store');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vagati-'));
+  const cifra = {
+    encode: (t) => Buffer.from(t.split('').reverse().join('')).toString('base64'),
+    decode: (t) => Buffer.from(t, 'base64').toString().split('').reverse().join(''),
+  };
+  try {
+    store.init(dir, cifra);
+    store.get().settings.chaves.findwork = 'SEGREDO123';
+    store.save();
+    const arq = path.join(dir, 'vagati-dados.json');
+    const noDisco = fs.readFileSync(arq, 'utf8');
+    assert.ok(!noDisco.includes('SEGREDO123'), 'a chave não pode estar em texto puro');
+    assert.ok(noDisco.includes('"enc:'));
+    assert.equal(store.get().settings.chaves.findwork, 'SEGREDO123'); // memória segue legível
+
+    store.init(dir, cifra); // reabrir lê de volta a chave original
+    assert.equal(store.get().settings.chaves.findwork, 'SEGREDO123');
+
+    // dados antigos em texto puro continuam funcionando e passam a ser criptografados
+    const antigo = JSON.parse(noDisco);
+    antigo.settings.chaves.findwork = 'ANTIGA';
+    fs.writeFileSync(arq, JSON.stringify(antigo));
+    store.init(dir, cifra);
+    assert.equal(store.get().settings.chaves.findwork, 'ANTIGA');
+    assert.ok(!fs.readFileSync(arq, 'utf8').includes('ANTIGA'));
+
+    // arquivo danificado: começa limpo, mas deixa uma cópia ao lado
+    fs.writeFileSync(arq, '{ isto nao e json');
+    store.init(dir, cifra);
+    assert.deepEqual(store.get().applications, []);
+    const copias = fs.readdirSync(dir).filter((n) => n.includes('corrompido'));
+    assert.equal(copias.length, 1);
+    assert.equal(fs.readFileSync(path.join(dir, copias[0]), 'utf8'), '{ isto nao e json');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

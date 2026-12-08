@@ -130,6 +130,7 @@ As buscas usam os termos de *Configurações → Buscas e empresas*. Os resultad
 - **O Gmail usa uma senha de app** (16 letras), não a sua senha. Você cria essa senha na sua conta do Google, e o app só lê as mensagens quando você clica em *Atualizar*.
 - **Nenhum dado vai para servidores do VagaTI**, porque o app não tem servidor. O app só se conecta às fontes de vagas, ao seu Gmail e às chaves que você cadastrar.
 - **Backup:** copie a pasta `%APPDATA%\VagaTI` para guardar seus dados.
+- **Arquivo danificado:** se o `vagati-dados.json` ficar ilegível, o app guarda uma cópia (`vagati-dados.corrompido-….json`) na mesma pasta antes de começar do zero, para você não perder nada.
 
 ---
 
@@ -164,6 +165,7 @@ lib/                 regras do app, sem interface
   mercado.js         análise de mercado e plano de estudos
   recursos.js        cursos gratuitos e projetos por competência
   agenda.js          eventos .ics e lembretes
+  seguranca.js       validação de links e de caminhos de arquivo
   alertas.js         regra dos avisos em segundo plano
   preparo.js         carta e perguntas de entrevista
 tests/               testes automatizados
