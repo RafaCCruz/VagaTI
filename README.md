@@ -38,7 +38,7 @@
 Não precisa instalar nada.
 
 1. Abra a [página de releases](https://github.com/RafaCCruz/VagaTI/releases).
-2. Baixe o arquivo **`VagaTI-1.0.0.exe`** da versão mais recente.
+2. Baixe o arquivo **`VagaTI-1.0.1.exe`** da versão mais recente.
 3. Dê dois cliques nele.
 
 > **Aviso do Windows:** na primeira vez, o Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**. Esse aviso aparece porque o app não tem assinatura digital.

@@ -1,7 +1,7 @@
 {
   "name": "vagati-vagas-ti",
   "productName": "VagaTI",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Buscador de vagas de TI (Estágio e Júnior) com compatibilidade, currículo adaptado e respostas por email",
   "main": "main.js",
   "private": true,
